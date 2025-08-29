@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jazz OTP Login</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; text-align: center; }
+    input, button { padding: 10px; margin: 10px; width: 80%; max-width: 300px; }
+    .hidden { display: none; }
+    .btn { background: green; color: white; border: none; border-radius: 8px; cursor: pointer; }
+    .btn:hover { background: darkgreen; }
+  </style>
+</head>
+<body>
+  <h2>📱 Jazz OTP Login</h2>
+  
+  <!-- Number Input -->
+  <div id="step1">
+    <input type="text" id="number" placeholder="Enter number (03XXXXXXXXX)">
+    <button class="btn" onclick="sendOtp()">Send OTP</button>
+  </div>
+
+  <!-- OTP Input -->
+  <div id="step2" class="hidden">
+    <input type="text" id="otp" placeholder="Enter OTP">
+    <button class="btn" onclick="verifyOtp()">Verify OTP</button>
+  </div>
+
+  <p id="msg"></p>
+
+  <!-- WhatsApp Channel -->
+  <a href="https://whatsapp.com/channel/0029VavU3oE6LwHoLz70R62v" target="_blank">
+    <button class="btn">Join My WhatsApp Channel</button>
+  </a>
+
+  <script>
+    async function sendOtp() {
+      const number = document.getElementById("number").value;
+      const res = await fetch("/send-otp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ number })
+      });
+      const data = await res.json();
+      document.getElementById("msg").innerText = data.message;
+
+      if (data.success) {
+        document.getElementById("step1").classList.add("hidden");
+        document.getElementById("step2").classList.remove("hidden");
+      }
+    }
+
+    async function verifyOtp() {
+      const number = document.getElementById("number").value;
+      const otp = document.getElementById("otp").value;
+      const res = await fetch("/verify-otp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ number, otp })
+      });
+      const data = await res.json();
+      document.getElementById("msg").innerText = data.message;
+    }
+  </script>
+</body>
+</html>
